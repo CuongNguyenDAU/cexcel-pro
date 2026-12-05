@@ -1,0 +1,858 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<OfficeApp xmlns="http://schemas.microsoft.com/office/appforoffice/1.1"
+           xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+           xmlns:bt="http://schemas.microsoft.com/office/officeappbasictypes/1.0"
+           xmlns:ov="http://schemas.microsoft.com/office/taskpaneappversionoverrides"
+           xsi:type="TaskPaneApp">
+  <Id>8a7c4e91-5d12-4b6b-9f30-362f4f5b23ff</Id>
+  <Version>3.2.0.0</Version>
+  <ProviderName>CExcel Pro Team</ProviderName>
+  <DefaultLocale>vi-VN</DefaultLocale>
+  <DisplayName DefaultValue="CExcel Pro"/>
+  <Description DefaultValue="Bộ tiện ích Excel tiếng Việt và Bản đồ OSM/OSRM miễn phí."/>
+  <IconUrl DefaultValue="https://cuongnguyendau.github.io/cexcel-pro/assets/icons/logo-cexcel-32.png"/>
+  <HighResolutionIconUrl DefaultValue="https://cuongnguyendau.github.io/cexcel-pro/assets/icons/logo-cexcel-80.png"/>
+  <SupportUrl DefaultValue="https://github.com/CuongNguyenDAU/cexcel-pro"/>
+  <AppDomains>
+    <AppDomain>https://cuongnguyendau.github.io</AppDomain>
+    <AppDomain>https://nominatim.openstreetmap.org</AppDomain>
+    <AppDomain>https://router.project-osrm.org</AppDomain>
+    <AppDomain>https://img.vietqr.io</AppDomain>
+  </AppDomains>
+  <Hosts>
+    <Host Name="Workbook"/>
+  </Hosts>
+  <Requirements>
+    <Sets DefaultMinVersion="1.1">
+      <Set Name="ExcelApi" MinVersion="1.8"/>
+      <Set Name="CustomFunctionsRuntime" MinVersion="1.1"/>
+      <Set Name="SharedRuntime" MinVersion="1.1"/>
+    </Sets>
+  </Requirements>
+  <DefaultSettings>
+    <SourceLocation DefaultValue="https://cuongnguyendau.github.io/cexcel-pro/taskpane.html"/>
+  </DefaultSettings>
+  <Permissions>ReadWriteDocument</Permissions>
+  <VersionOverrides xmlns="http://schemas.microsoft.com/office/taskpaneappversionoverrides" xsi:type="VersionOverridesV1_0">
+    <Hosts>
+      <Host xsi:type="Workbook">
+        <Runtimes>
+          <Runtime resid="Taskpane.Url" lifetime="long"/>
+        </Runtimes>
+        <AllFormFactors>
+          <ExtensionPoint xsi:type="CustomFunctions">
+            <Script>
+              <SourceLocation resid="Functions.Script.Url"/>
+            </Script>
+            <Page>
+              <SourceLocation resid="Taskpane.Url"/>
+            </Page>
+            <Metadata>
+              <SourceLocation resid="Functions.Metadata.Url"/>
+            </Metadata>
+            <Namespace resid="Functions.Namespace"/>
+          </ExtensionPoint>
+        </AllFormFactors>
+        <DesktopFormFactor>
+          <GetStarted>
+            <Title resid="GetStarted.Title"/>
+            <Description resid="GetStarted.Description"/>
+            <LearnMoreUrl resid="GetStarted.LearnMoreUrl"/>
+          </GetStarted>
+          <FunctionFile resid="Taskpane.Url"/>
+          <ExtensionPoint xsi:type="PrimaryCommandSurface">
+            <CustomTab id="Tab.CExcelPro">
+              <Group id="Grp.Main">
+                <Label resid="Grp.Main.Label"/>
+                <Icon>
+                  <bt:Image size="16" resid="Icon.OpenPane.16"/>
+                  <bt:Image size="32" resid="Icon.OpenPane.32"/>
+                  <bt:Image size="80" resid="Icon.OpenPane.80"/>
+                </Icon>
+                <Control xsi:type="Button" id="Btn.OpenPane">
+                  <Label resid="Btn.OpenPane.Label"/>
+                  <Supertip>
+                    <Title resid="Btn.OpenPane.Label"/>
+                    <Description resid="Btn.OpenPane.Tip"/>
+                  </Supertip>
+                  <Icon>
+                    <bt:Image size="16" resid="Icon.OpenPane.16"/>
+                    <bt:Image size="32" resid="Icon.OpenPane.32"/>
+                    <bt:Image size="80" resid="Icon.OpenPane.80"/>
+                  </Icon>
+                  <Action xsi:type="ShowTaskpane">
+                    <TaskpaneId>CExcelPro.Taskpane</TaskpaneId>
+                    <SourceLocation resid="Taskpane.Url"/>
+                  </Action>
+                </Control>
+                <Control xsi:type="Button" id="Btn.GridFocus">
+                  <Label resid="Btn.GridFocus.Label"/>
+                  <Supertip>
+                    <Title resid="Btn.GridFocus.Label"/>
+                    <Description resid="Btn.GridFocus.Tip"/>
+                  </Supertip>
+                  <Icon>
+                    <bt:Image size="16" resid="Icon.GridFocus.16"/>
+                    <bt:Image size="32" resid="Icon.GridFocus.32"/>
+                    <bt:Image size="80" resid="Icon.GridFocus.80"/>
+                  </Icon>
+                  <Action xsi:type="ExecuteFunction">
+                    <FunctionName>cmdGridFocus</FunctionName>
+                  </Action>
+                </Control>
+              </Group>
+
+              <Group id="Grp.VNText">
+                <Label resid="Grp.VNText.Label"/>
+                <Icon>
+                  <bt:Image size="16" resid="Icon.TextAccent.16"/>
+                  <bt:Image size="32" resid="Icon.TextAccent.32"/>
+                  <bt:Image size="80" resid="Icon.TextAccent.80"/>
+                </Icon>
+                <Control xsi:type="Button" id="Btn.XoaDau">
+                  <Label resid="Btn.XoaDau.Label"/>
+                  <Supertip>
+                    <Title resid="Btn.XoaDau.Label"/>
+                    <Description resid="Btn.XoaDau.Tip"/>
+                  </Supertip>
+                  <Icon>
+                    <bt:Image size="16" resid="Icon.TextAccent.16"/>
+                    <bt:Image size="32" resid="Icon.TextAccent.32"/>
+                    <bt:Image size="80" resid="Icon.TextAccent.80"/>
+                  </Icon>
+                  <Action xsi:type="ExecuteFunction">
+                    <FunctionName>cmdXoaDau</FunctionName>
+                  </Action>
+                </Control>
+                <Control xsi:type="Menu" id="Mnu.CaseFont">
+                  <Label resid="Mnu.CaseFont.Label"/>
+                  <Supertip>
+                    <Title resid="Mnu.CaseFont.Label"/>
+                    <Description resid="Mnu.CaseFont.Tip"/>
+                  </Supertip>
+                  <Icon>
+                    <bt:Image size="16" resid="Icon.TextFont.16"/>
+                    <bt:Image size="32" resid="Icon.TextFont.32"/>
+                    <bt:Image size="80" resid="Icon.TextFont.80"/>
+                  </Icon>
+                  <Items>
+                    <Item id="Itm.TitleCase">
+                      <Label resid="Itm.TitleCase.Label"/>
+                      <Supertip><Title resid="Itm.TitleCase.Label"/><Description resid="Itm.TitleCase.Tip"/></Supertip>
+                      <Action xsi:type="ExecuteFunction"><FunctionName>cmdCaseTitle</FunctionName></Action>
+                    </Item>
+                    <Item id="Itm.UpperCase">
+                      <Label resid="Itm.UpperCase.Label"/>
+                      <Supertip><Title resid="Itm.UpperCase.Label"/><Description resid="Itm.UpperCase.Tip"/></Supertip>
+                      <Action xsi:type="ExecuteFunction"><FunctionName>cmdCaseUpper</FunctionName></Action>
+                    </Item>
+                    <Item id="Itm.LowerCase">
+                      <Label resid="Itm.LowerCase.Label"/>
+                      <Supertip><Title resid="Itm.LowerCase.Label"/><Description resid="Itm.LowerCase.Tip"/></Supertip>
+                      <Action xsi:type="ExecuteFunction"><FunctionName>cmdCaseLower</FunctionName></Action>
+                    </Item>
+                    <Item id="Itm.SentenceCase">
+                      <Label resid="Itm.SentenceCase.Label"/>
+                      <Supertip><Title resid="Itm.SentenceCase.Label"/><Description resid="Itm.SentenceCase.Tip"/></Supertip>
+                      <Action xsi:type="ExecuteFunction"><FunctionName>cmdCaseSentence</FunctionName></Action>
+                    </Item>
+                    <Item id="Itm.VniToUni">
+                      <Label resid="Itm.VniToUni.Label"/>
+                      <Supertip><Title resid="Itm.VniToUni.Label"/><Description resid="Itm.VniToUni.Tip"/></Supertip>
+                      <Action xsi:type="ExecuteFunction"><FunctionName>cmdFontVniToUni</FunctionName></Action>
+                    </Item>
+                    <Item id="Itm.TcvnToUni">
+                      <Label resid="Itm.TcvnToUni.Label"/>
+                      <Supertip><Title resid="Itm.TcvnToUni.Label"/><Description resid="Itm.TcvnToUni.Tip"/></Supertip>
+                      <Action xsi:type="ExecuteFunction"><FunctionName>cmdFontTcvnToUni</FunctionName></Action>
+                    </Item>
+                  </Items>
+                </Control>
+                <Control xsi:type="Button" id="Btn.SapXepVN">
+                  <Label resid="Btn.SapXepVN.Label"/>
+                  <Supertip>
+                    <Title resid="Btn.SapXepVN.Label"/>
+                    <Description resid="Btn.SapXepVN.Tip"/>
+                  </Supertip>
+                  <Icon>
+                    <bt:Image size="16" resid="Icon.TextSort.16"/>
+                    <bt:Image size="32" resid="Icon.TextSort.32"/>
+                    <bt:Image size="80" resid="Icon.TextSort.80"/>
+                  </Icon>
+                  <Action xsi:type="ExecuteFunction">
+                    <FunctionName>cmdSapXepVN</FunctionName>
+                  </Action>
+                </Control>
+                <Control xsi:type="Menu" id="Mnu.NameAddr">
+                  <Label resid="Mnu.NameAddr.Label"/>
+                  <Supertip>
+                    <Title resid="Mnu.NameAddr.Label"/>
+                    <Description resid="Mnu.NameAddr.Tip"/>
+                  </Supertip>
+                  <Icon>
+                    <bt:Image size="16" resid="Icon.NameSplit.16"/>
+                    <bt:Image size="32" resid="Icon.NameSplit.32"/>
+                    <bt:Image size="80" resid="Icon.NameSplit.80"/>
+                  </Icon>
+                  <Items>
+                    <Item id="Itm.TachHoTen">
+                      <Label resid="Itm.TachHoTen.Label"/>
+                      <Supertip><Title resid="Itm.TachHoTen.Label"/><Description resid="Itm.TachHoTen.Tip"/></Supertip>
+                      <Action xsi:type="ExecuteFunction"><FunctionName>cmdTachHoTen</FunctionName></Action>
+                    </Item>
+                    <Item id="Itm.ChuanHoaTen">
+                      <Label resid="Itm.ChuanHoaTen.Label"/>
+                      <Supertip><Title resid="Itm.ChuanHoaTen.Label"/><Description resid="Itm.ChuanHoaTen.Tip"/></Supertip>
+                      <Action xsi:type="ExecuteFunction"><FunctionName>cmdChuanHoaTen</FunctionName></Action>
+                    </Item>
+                    <Item id="Itm.ChuanHoaDiaChi">
+                      <Label resid="Itm.ChuanHoaDiaChi.Label"/>
+                      <Supertip><Title resid="Itm.ChuanHoaDiaChi.Label"/><Description resid="Itm.ChuanHoaDiaChi.Tip"/></Supertip>
+                      <Action xsi:type="ExecuteFunction"><FunctionName>cmdChuanHoaDiaChi</FunctionName></Action>
+                    </Item>
+                    <Item id="Itm.ChuyenTinh34">
+                      <Label resid="Itm.ChuyenTinh34.Label"/>
+                      <Supertip><Title resid="Itm.ChuyenTinh34.Label"/><Description resid="Itm.ChuyenTinh34.Tip"/></Supertip>
+                      <Action xsi:type="ExecuteFunction"><FunctionName>cmdChuyenTinh34</FunctionName></Action>
+                    </Item>
+                  </Items>
+                </Control>
+              </Group>
+
+              <Group id="Grp.Map">
+                <Label resid="Grp.Map.Label"/>
+                <Icon>
+                  <bt:Image size="16" resid="Icon.MapTsp.16"/>
+                  <bt:Image size="32" resid="Icon.MapTsp.32"/>
+                  <bt:Image size="80" resid="Icon.MapTsp.80"/>
+                </Icon>
+                <Control xsi:type="Button" id="Btn.MapTsp">
+                  <Label resid="Btn.MapTsp.Label"/>
+                  <Supertip>
+                    <Title resid="Btn.MapTsp.Label"/>
+                    <Description resid="Btn.MapTsp.Tip"/>
+                  </Supertip>
+                  <Icon>
+                    <bt:Image size="16" resid="Icon.MapTsp.16"/>
+                    <bt:Image size="32" resid="Icon.MapTsp.32"/>
+                    <bt:Image size="80" resid="Icon.MapTsp.80"/>
+                  </Icon>
+                  <Action xsi:type="ExecuteFunction">
+                    <FunctionName>cmdOpenMapTsp</FunctionName>
+                  </Action>
+                </Control>
+                <Control xsi:type="Button" id="Btn.MapMatrix">
+                  <Label resid="Btn.MapMatrix.Label"/>
+                  <Supertip>
+                    <Title resid="Btn.MapMatrix.Label"/>
+                    <Description resid="Btn.MapMatrix.Tip"/>
+                  </Supertip>
+                  <Icon>
+                    <bt:Image size="16" resid="Icon.MapMatrix.16"/>
+                    <bt:Image size="32" resid="Icon.MapMatrix.32"/>
+                    <bt:Image size="80" resid="Icon.MapMatrix.80"/>
+                  </Icon>
+                  <Action xsi:type="ExecuteFunction">
+                    <FunctionName>cmdOpenMapMatrix</FunctionName>
+                  </Action>
+                </Control>
+                <Control xsi:type="Button" id="Btn.Map2Col">
+                  <Label resid="Btn.Map2Col.Label"/>
+                  <Supertip>
+                    <Title resid="Btn.Map2Col.Label"/>
+                    <Description resid="Btn.Map2Col.Tip"/>
+                  </Supertip>
+                  <Icon>
+                    <bt:Image size="16" resid="Icon.MapDistance.16"/>
+                    <bt:Image size="32" resid="Icon.MapDistance.32"/>
+                    <bt:Image size="80" resid="Icon.MapDistance.80"/>
+                  </Icon>
+                  <Action xsi:type="ExecuteFunction">
+                    <FunctionName>cmdMapDistance2Col</FunctionName>
+                  </Action>
+                </Control>
+              </Group>
+
+              <Group id="Grp.RangeFormula">
+                <Label resid="Grp.RangeFormula.Label"/>
+                <Icon>
+                  <bt:Image size="16" resid="Icon.RangeMerge.16"/>
+                  <bt:Image size="32" resid="Icon.RangeMerge.32"/>
+                  <bt:Image size="80" resid="Icon.RangeMerge.80"/>
+                </Icon>
+                <Control xsi:type="Button" id="Btn.UnmergeDien">
+                  <Label resid="Btn.UnmergeDien.Label"/>
+                  <Supertip>
+                    <Title resid="Btn.UnmergeDien.Label"/>
+                    <Description resid="Btn.UnmergeDien.Tip"/>
+                  </Supertip>
+                  <Icon>
+                    <bt:Image size="16" resid="Icon.RangeMerge.16"/>
+                    <bt:Image size="32" resid="Icon.RangeMerge.32"/>
+                    <bt:Image size="80" resid="Icon.RangeMerge.80"/>
+                  </Icon>
+                  <Action xsi:type="ExecuteFunction">
+                    <FunctionName>cmdUnmergeDien</FunctionName>
+                  </Action>
+                </Control>
+                <Control xsi:type="Button" id="Btn.PasteValues">
+                  <Label resid="Btn.PasteValues.Label"/>
+                  <Supertip>
+                    <Title resid="Btn.PasteValues.Label"/>
+                    <Description resid="Btn.PasteValues.Tip"/>
+                  </Supertip>
+                  <Icon>
+                    <bt:Image size="16" resid="Icon.MathBatch.16"/>
+                    <bt:Image size="32" resid="Icon.MathBatch.32"/>
+                    <bt:Image size="80" resid="Icon.MathBatch.80"/>
+                  </Icon>
+                  <Action xsi:type="ExecuteFunction">
+                    <FunctionName>cmdFormulaToValue</FunctionName>
+                  </Action>
+                </Control>
+                <Control xsi:type="Menu" id="Mnu.RangeOps">
+                  <Label resid="Mnu.RangeOps.Label"/>
+                  <Supertip>
+                    <Title resid="Mnu.RangeOps.Label"/>
+                    <Description resid="Mnu.RangeOps.Tip"/>
+                  </Supertip>
+                  <Icon>
+                    <bt:Image size="16" resid="Icon.RangePaste.16"/>
+                    <bt:Image size="32" resid="Icon.RangePaste.32"/>
+                    <bt:Image size="80" resid="Icon.RangePaste.80"/>
+                  </Icon>
+                  <Items>
+                    <Item id="Itm.GhepO">
+                      <Label resid="Itm.GhepO.Label"/>
+                      <Supertip><Title resid="Itm.GhepO.Label"/><Description resid="Itm.GhepO.Tip"/></Supertip>
+                      <Action xsi:type="ExecuteFunction"><FunctionName>cmdGhepO</FunctionName></Action>
+                    </Item>
+                    <Item id="Itm.XoaHangTrong">
+                      <Label resid="Itm.XoaHangTrong.Label"/>
+                      <Supertip><Title resid="Itm.XoaHangTrong.Label"/><Description resid="Itm.XoaHangTrong.Tip"/></Supertip>
+                      <Action xsi:type="ExecuteFunction"><FunctionName>cmdXoaHangTrong</FunctionName></Action>
+                    </Item>
+                    <Item id="Itm.XoaTrung">
+                      <Label resid="Itm.XoaTrung.Label"/>
+                      <Supertip><Title resid="Itm.XoaTrung.Label"/><Description resid="Itm.XoaTrung.Tip"/></Supertip>
+                      <Action xsi:type="ExecuteFunction"><FunctionName>cmdXoaTrungLap</FunctionName></Action>
+                    </Item>
+                  </Items>
+                </Control>
+                <Control xsi:type="Menu" id="Mnu.FormulaQuick">
+                  <Label resid="Mnu.FormulaQuick.Label"/>
+                  <Supertip>
+                    <Title resid="Mnu.FormulaQuick.Label"/>
+                    <Description resid="Mnu.FormulaQuick.Tip"/>
+                  </Supertip>
+                  <Icon>
+                    <bt:Image size="16" resid="Icon.FormulaRef.16"/>
+                    <bt:Image size="32" resid="Icon.FormulaRef.32"/>
+                    <bt:Image size="80" resid="Icon.FormulaRef.80"/>
+                  </Icon>
+                  <Items>
+                    <Item id="Itm.RefAbs">
+                      <Label resid="Itm.RefAbs.Label"/>
+                      <Supertip><Title resid="Itm.RefAbs.Label"/><Description resid="Itm.RefAbs.Tip"/></Supertip>
+                      <Action xsi:type="ExecuteFunction"><FunctionName>cmdRefAbs</FunctionName></Action>
+                    </Item>
+                    <Item id="Itm.WrapIFERROR">
+                      <Label resid="Itm.WrapIFERROR.Label"/>
+                      <Supertip><Title resid="Itm.WrapIFERROR.Label"/><Description resid="Itm.WrapIFERROR.Tip"/></Supertip>
+                      <Action xsi:type="ExecuteFunction"><FunctionName>cmdWrapIFERROR</FunctionName></Action>
+                    </Item>
+                    <Item id="Itm.FormulaToVal">
+                      <Label resid="Itm.FormulaToVal.Label"/>
+                      <Supertip><Title resid="Itm.FormulaToVal.Label"/><Description resid="Itm.FormulaToVal.Tip"/></Supertip>
+                      <Action xsi:type="ExecuteFunction"><FunctionName>cmdFormulaToValue</FunctionName></Action>
+                    </Item>
+                    <Item id="Itm.HideZero">
+                      <Label resid="Itm.HideZero.Label"/>
+                      <Supertip><Title resid="Itm.HideZero.Label"/><Description resid="Itm.HideZero.Tip"/></Supertip>
+                      <Action xsi:type="ExecuteFunction"><FunctionName>cmdHideZero</FunctionName></Action>
+                    </Item>
+                    <Item id="Itm.FormatDateVN">
+                      <Label resid="Itm.FormatDateVN.Label"/>
+                      <Supertip><Title resid="Itm.FormatDateVN.Label"/><Description resid="Itm.FormatDateVN.Tip"/></Supertip>
+                      <Action xsi:type="ExecuteFunction"><FunctionName>cmdFormatDateVN</FunctionName></Action>
+                    </Item>
+                  </Items>
+                </Control>
+              </Group>
+
+              <Group id="Grp.SheetClean">
+                <Label resid="Grp.SheetClean.Label"/>
+                <Icon>
+                  <bt:Image size="16" resid="Icon.SheetMerge.16"/>
+                  <bt:Image size="32" resid="Icon.SheetMerge.32"/>
+                  <bt:Image size="80" resid="Icon.SheetMerge.80"/>
+                </Icon>
+                <Control xsi:type="Button" id="Btn.GopSheet">
+                  <Label resid="Btn.GopSheet.Label"/>
+                  <Supertip>
+                    <Title resid="Btn.GopSheet.Label"/>
+                    <Description resid="Btn.GopSheet.Tip"/>
+                  </Supertip>
+                  <Icon>
+                    <bt:Image size="16" resid="Icon.SheetMerge.16"/>
+                    <bt:Image size="32" resid="Icon.SheetMerge.32"/>
+                    <bt:Image size="80" resid="Icon.SheetMerge.80"/>
+                  </Icon>
+                  <Action xsi:type="ExecuteFunction">
+                    <FunctionName>cmdOpenSheetMerge</FunctionName>
+                  </Action>
+                </Control>
+                <Control xsi:type="Menu" id="Mnu.SheetTools">
+                  <Label resid="Mnu.SheetTools.Label"/>
+                  <Supertip>
+                    <Title resid="Mnu.SheetTools.Label"/>
+                    <Description resid="Mnu.SheetTools.Tip"/>
+                  </Supertip>
+                  <Icon>
+                    <bt:Image size="16" resid="Icon.SheetToc.16"/>
+                    <bt:Image size="32" resid="Icon.SheetToc.32"/>
+                    <bt:Image size="80" resid="Icon.SheetToc.80"/>
+                  </Icon>
+                  <Items>
+                    <Item id="Itm.MucLuc">
+                      <Label resid="Itm.MucLuc.Label"/>
+                      <Supertip><Title resid="Itm.MucLuc.Label"/><Description resid="Itm.MucLuc.Tip"/></Supertip>
+                      <Action xsi:type="ExecuteFunction"><FunctionName>cmdMucLucSheet</FunctionName></Action>
+                    </Item>
+                    <Item id="Itm.XuatSheetZip">
+                      <Label resid="Itm.XuatSheetZip.Label"/>
+                      <Supertip><Title resid="Itm.XuatSheetZip.Label"/><Description resid="Itm.XuatSheetZip.Tip"/></Supertip>
+                      <Action xsi:type="ExecuteFunction"><FunctionName>cmdXuatSheetZip</FunctionName></Action>
+                    </Item>
+                    <Item id="Itm.SapXepSheet">
+                      <Label resid="Itm.SapXepSheet.Label"/>
+                      <Supertip><Title resid="Itm.SapXepSheet.Label"/><Description resid="Itm.SapXepSheet.Tip"/></Supertip>
+                      <Action xsi:type="ExecuteFunction"><FunctionName>cmdSapXepSheet</FunctionName></Action>
+                    </Item>
+                    <Item id="Itm.XoaSheetTrong">
+                      <Label resid="Itm.XoaSheetTrong.Label"/>
+                      <Supertip><Title resid="Itm.XoaSheetTrong.Label"/><Description resid="Itm.XoaSheetTrong.Tip"/></Supertip>
+                      <Action xsi:type="ExecuteFunction"><FunctionName>cmdXoaSheetTrong</FunctionName></Action>
+                    </Item>
+                    <Item id="Itm.BatTatLuoi">
+                      <Label resid="Itm.BatTatLuoi.Label"/>
+                      <Supertip><Title resid="Itm.BatTatLuoi.Label"/><Description resid="Itm.BatTatLuoi.Tip"/></Supertip>
+                      <Action xsi:type="ExecuteFunction"><FunctionName>cmdBatTatLuoi</FunctionName></Action>
+                    </Item>
+                  </Items>
+                </Control>
+                <Control xsi:type="Menu" id="Mnu.CleanTools">
+                  <Label resid="Mnu.CleanTools.Label"/>
+                  <Supertip>
+                    <Title resid="Mnu.CleanTools.Label"/>
+                    <Description resid="Mnu.CleanTools.Tip"/>
+                  </Supertip>
+                  <Icon>
+                    <bt:Image size="16" resid="Icon.CleanNames.16"/>
+                    <bt:Image size="32" resid="Icon.CleanNames.32"/>
+                    <bt:Image size="80" resid="Icon.CleanNames.80"/>
+                  </Icon>
+                  <Items>
+                    <Item id="Itm.XoaHyperlink">
+                      <Label resid="Itm.XoaHyperlink.Label"/>
+                      <Supertip><Title resid="Itm.XoaHyperlink.Label"/><Description resid="Itm.XoaHyperlink.Tip"/></Supertip>
+                      <Action xsi:type="ExecuteFunction"><FunctionName>cmdXoaHyperlink</FunctionName></Action>
+                    </Item>
+                    <Item id="Itm.DonNamesRef">
+                      <Label resid="Itm.DonNamesRef.Label"/>
+                      <Supertip><Title resid="Itm.DonNamesRef.Label"/><Description resid="Itm.DonNamesRef.Tip"/></Supertip>
+                      <Action xsi:type="ExecuteFunction"><FunctionName>cmdDonNamesRef</FunctionName></Action>
+                    </Item>
+                    <Item id="Itm.DonStyles">
+                      <Label resid="Itm.DonStyles.Label"/>
+                      <Supertip><Title resid="Itm.DonStyles.Label"/><Description resid="Itm.DonStyles.Tip"/></Supertip>
+                      <Action xsi:type="ExecuteFunction"><FunctionName>cmdDonStyles</FunctionName></Action>
+                    </Item>
+                  </Items>
+                </Control>
+              </Group>
+
+              <Group id="Grp.VNSpecial">
+                <Label resid="Grp.VNSpecial.Label"/>
+                <Icon>
+                  <bt:Image size="16" resid="Icon.VietQr.16"/>
+                  <bt:Image size="32" resid="Icon.VietQr.32"/>
+                  <bt:Image size="80" resid="Icon.VietQr.80"/>
+                </Icon>
+                <Control xsi:type="Button" id="Btn.VietQR">
+                  <Label resid="Btn.VietQR.Label"/>
+                  <Supertip>
+                    <Title resid="Btn.VietQR.Label"/>
+                    <Description resid="Btn.VietQR.Tip"/>
+                  </Supertip>
+                  <Icon>
+                    <bt:Image size="16" resid="Icon.VietQr.16"/>
+                    <bt:Image size="32" resid="Icon.VietQr.32"/>
+                    <bt:Image size="80" resid="Icon.VietQr.80"/>
+                  </Icon>
+                  <Action xsi:type="ExecuteFunction">
+                    <FunctionName>cmdOpenVietQR</FunctionName>
+                  </Action>
+                </Control>
+                <Control xsi:type="Button" id="Btn.DocSoTien">
+                  <Label resid="Btn.DocSoTien.Label"/>
+                  <Supertip>
+                    <Title resid="Btn.DocSoTien.Label"/>
+                    <Description resid="Btn.DocSoTien.Tip"/>
+                  </Supertip>
+                  <Icon>
+                    <bt:Image size="16" resid="Icon.MoneyRead.16"/>
+                    <bt:Image size="32" resid="Icon.MoneyRead.32"/>
+                    <bt:Image size="80" resid="Icon.MoneyRead.80"/>
+                  </Icon>
+                  <Action xsi:type="ExecuteFunction">
+                    <FunctionName>cmdDocSoTienVND</FunctionName>
+                  </Action>
+                </Control>
+                <Control xsi:type="Menu" id="Mnu.DateLunar">
+                  <Label resid="Mnu.DateLunar.Label"/>
+                  <Supertip>
+                    <Title resid="Mnu.DateLunar.Label"/>
+                    <Description resid="Mnu.DateLunar.Tip"/>
+                  </Supertip>
+                  <Icon>
+                    <bt:Image size="16" resid="Icon.CalendarLunar.16"/>
+                    <bt:Image size="32" resid="Icon.CalendarLunar.32"/>
+                    <bt:Image size="80" resid="Icon.CalendarLunar.80"/>
+                  </Icon>
+                  <Items>
+                    <Item id="Itm.AmLichCol">
+                      <Label resid="Itm.AmLichCol.Label"/>
+                      <Supertip><Title resid="Itm.AmLichCol.Label"/><Description resid="Itm.AmLichCol.Tip"/></Supertip>
+                      <Action xsi:type="ExecuteFunction"><FunctionName>cmdAmLichCol</FunctionName></Action>
+                    </Item>
+                    <Item id="Itm.ChuanHoaNgay">
+                      <Label resid="Itm.ChuanHoaNgay.Label"/>
+                      <Supertip><Title resid="Itm.ChuanHoaNgay.Label"/><Description resid="Itm.ChuanHoaNgay.Tip"/></Supertip>
+                      <Action xsi:type="ExecuteFunction"><FunctionName>cmdChuanHoaNgay</FunctionName></Action>
+                    </Item>
+                  </Items>
+                </Control>
+                <Control xsi:type="Menu" id="Mnu.ValidateMask">
+                  <Label resid="Mnu.ValidateMask.Label"/>
+                  <Supertip>
+                    <Title resid="Mnu.ValidateMask.Label"/>
+                    <Description resid="Mnu.ValidateMask.Tip"/>
+                  </Supertip>
+                  <Icon>
+                    <bt:Image size="16" resid="Icon.ValidateCccd.16"/>
+                    <bt:Image size="32" resid="Icon.ValidateCccd.32"/>
+                    <bt:Image size="80" resid="Icon.ValidateCccd.80"/>
+                  </Icon>
+                  <Items>
+                    <Item id="Itm.PhucHoiSo0">
+                      <Label resid="Itm.PhucHoiSo0.Label"/>
+                      <Supertip><Title resid="Itm.PhucHoiSo0.Label"/><Description resid="Itm.PhucHoiSo0.Tip"/></Supertip>
+                      <Action xsi:type="ExecuteFunction"><FunctionName>cmdPhucHoiSo0</FunctionName></Action>
+                    </Item>
+                    <Item id="Itm.KiemTraSDT">
+                      <Label resid="Itm.KiemTraSDT.Label"/>
+                      <Supertip><Title resid="Itm.KiemTraSDT.Label"/><Description resid="Itm.KiemTraSDT.Tip"/></Supertip>
+                      <Action xsi:type="ExecuteFunction"><FunctionName>cmdKiemTraSDT</FunctionName></Action>
+                    </Item>
+                    <Item id="Itm.KiemTraCCCD">
+                      <Label resid="Itm.KiemTraCCCD.Label"/>
+                      <Supertip><Title resid="Itm.KiemTraCCCD.Label"/><Description resid="Itm.KiemTraCCCD.Tip"/></Supertip>
+                      <Action xsi:type="ExecuteFunction"><FunctionName>cmdKiemTraCCCD</FunctionName></Action>
+                    </Item>
+                    <Item id="Itm.CheDuLieu">
+                      <Label resid="Itm.CheDuLieu.Label"/>
+                      <Supertip><Title resid="Itm.CheDuLieu.Label"/><Description resid="Itm.CheDuLieu.Tip"/></Supertip>
+                      <Action xsi:type="ExecuteFunction"><FunctionName>cmdCheDuLieu</FunctionName></Action>
+                    </Item>
+                  </Items>
+                </Control>
+              </Group>
+
+              <Group id="Grp.Support">
+                <Label resid="Grp.Support.Label"/>
+                <Icon>
+                  <bt:Image size="16" resid="Icon.DonateHeart.16"/>
+                  <bt:Image size="32" resid="Icon.DonateHeart.32"/>
+                  <bt:Image size="80" resid="Icon.DonateHeart.80"/>
+                </Icon>
+                <Control xsi:type="Button" id="Btn.Help">
+                  <Label resid="Btn.Help.Label"/>
+                  <Supertip>
+                    <Title resid="Btn.Help.Label"/>
+                    <Description resid="Btn.Help.Tip"/>
+                  </Supertip>
+                  <Icon>
+                    <bt:Image size="16" resid="Icon.HelpGuide.16"/>
+                    <bt:Image size="32" resid="Icon.HelpGuide.32"/>
+                    <bt:Image size="80" resid="Icon.HelpGuide.80"/>
+                  </Icon>
+                  <Action xsi:type="ExecuteFunction">
+                    <FunctionName>cmdOpenHelp</FunctionName>
+                  </Action>
+                </Control>
+                <Control xsi:type="Button" id="Btn.Donate">
+                  <Label resid="Btn.Donate.Label"/>
+                  <Supertip>
+                    <Title resid="Btn.Donate.Label"/>
+                    <Description resid="Btn.Donate.Tip"/>
+                  </Supertip>
+                  <Icon>
+                    <bt:Image size="16" resid="Icon.DonateHeart.16"/>
+                    <bt:Image size="32" resid="Icon.DonateHeart.32"/>
+                    <bt:Image size="80" resid="Icon.DonateHeart.80"/>
+                  </Icon>
+                  <Action xsi:type="ExecuteFunction">
+                    <FunctionName>cmdOpenDonate</FunctionName>
+                  </Action>
+                </Control>
+                <Control xsi:type="Button" id="Btn.Author">
+                  <Label resid="Btn.Author.Label"/>
+                  <Supertip>
+                    <Title resid="Btn.Author.Label"/>
+                    <Description resid="Btn.Author.Tip"/>
+                  </Supertip>
+                  <Icon>
+                    <bt:Image size="16" resid="Icon.AuthorInfo.16"/>
+                    <bt:Image size="32" resid="Icon.AuthorInfo.32"/>
+                    <bt:Image size="80" resid="Icon.AuthorInfo.80"/>
+                  </Icon>
+                  <Action xsi:type="ExecuteFunction">
+                    <FunctionName>cmdOpenAuthor</FunctionName>
+                  </Action>
+                </Control>
+                <Control xsi:type="Button" id="Btn.Update">
+                  <Label resid="Btn.Update.Label"/>
+                  <Supertip>
+                    <Title resid="Btn.Update.Label"/>
+                    <Description resid="Btn.Update.Tip"/>
+                  </Supertip>
+                  <Icon>
+                    <bt:Image size="16" resid="Icon.UpdateCheck.16"/>
+                    <bt:Image size="32" resid="Icon.UpdateCheck.32"/>
+                    <bt:Image size="80" resid="Icon.UpdateCheck.80"/>
+                  </Icon>
+                  <Action xsi:type="ExecuteFunction">
+                    <FunctionName>cmdOpenUpdate</FunctionName>
+                  </Action>
+                </Control>
+              </Group>
+
+              <Label resid="Tab.CExcelPro.Label"/>
+            </CustomTab>
+          </ExtensionPoint>
+        </DesktopFormFactor>
+      </Host>
+    </Hosts>
+
+    <Resources>
+      <bt:Images>
+        <bt:Image id="Icon.OpenPane.16" DefaultValue="https://cuongnguyendau.github.io/cexcel-pro/assets/icons/open-pane-16.png"/>
+        <bt:Image id="Icon.OpenPane.32" DefaultValue="https://cuongnguyendau.github.io/cexcel-pro/assets/icons/open-pane-32.png"/>
+        <bt:Image id="Icon.OpenPane.80" DefaultValue="https://cuongnguyendau.github.io/cexcel-pro/assets/icons/open-pane-80.png"/>
+        <bt:Image id="Icon.GridFocus.16" DefaultValue="https://cuongnguyendau.github.io/cexcel-pro/assets/icons/grid-focus-16.png"/>
+        <bt:Image id="Icon.GridFocus.32" DefaultValue="https://cuongnguyendau.github.io/cexcel-pro/assets/icons/grid-focus-32.png"/>
+        <bt:Image id="Icon.GridFocus.80" DefaultValue="https://cuongnguyendau.github.io/cexcel-pro/assets/icons/grid-focus-80.png"/>
+        <bt:Image id="Icon.TextAccent.16" DefaultValue="https://cuongnguyendau.github.io/cexcel-pro/assets/icons/text-accent-16.png"/>
+        <bt:Image id="Icon.TextAccent.32" DefaultValue="https://cuongnguyendau.github.io/cexcel-pro/assets/icons/text-accent-32.png"/>
+        <bt:Image id="Icon.TextAccent.80" DefaultValue="https://cuongnguyendau.github.io/cexcel-pro/assets/icons/text-accent-80.png"/>
+        <bt:Image id="Icon.TextFont.16" DefaultValue="https://cuongnguyendau.github.io/cexcel-pro/assets/icons/text-font-16.png"/>
+        <bt:Image id="Icon.TextFont.32" DefaultValue="https://cuongnguyendau.github.io/cexcel-pro/assets/icons/text-font-32.png"/>
+        <bt:Image id="Icon.TextFont.80" DefaultValue="https://cuongnguyendau.github.io/cexcel-pro/assets/icons/text-font-80.png"/>
+        <bt:Image id="Icon.TextSort.16" DefaultValue="https://cuongnguyendau.github.io/cexcel-pro/assets/icons/text-sort-16.png"/>
+        <bt:Image id="Icon.TextSort.32" DefaultValue="https://cuongnguyendau.github.io/cexcel-pro/assets/icons/text-sort-32.png"/>
+        <bt:Image id="Icon.TextSort.80" DefaultValue="https://cuongnguyendau.github.io/cexcel-pro/assets/icons/text-sort-80.png"/>
+        <bt:Image id="Icon.NameSplit.16" DefaultValue="https://cuongnguyendau.github.io/cexcel-pro/assets/icons/name-split-16.png"/>
+        <bt:Image id="Icon.NameSplit.32" DefaultValue="https://cuongnguyendau.github.io/cexcel-pro/assets/icons/name-split-32.png"/>
+        <bt:Image id="Icon.NameSplit.80" DefaultValue="https://cuongnguyendau.github.io/cexcel-pro/assets/icons/name-split-80.png"/>
+        <bt:Image id="Icon.MapTsp.16" DefaultValue="https://cuongnguyendau.github.io/cexcel-pro/assets/icons/map-tsp-16.png"/>
+        <bt:Image id="Icon.MapTsp.32" DefaultValue="https://cuongnguyendau.github.io/cexcel-pro/assets/icons/map-tsp-32.png"/>
+        <bt:Image id="Icon.MapTsp.80" DefaultValue="https://cuongnguyendau.github.io/cexcel-pro/assets/icons/map-tsp-80.png"/>
+        <bt:Image id="Icon.MapMatrix.16" DefaultValue="https://cuongnguyendau.github.io/cexcel-pro/assets/icons/map-matrix-16.png"/>
+        <bt:Image id="Icon.MapMatrix.32" DefaultValue="https://cuongnguyendau.github.io/cexcel-pro/assets/icons/map-matrix-32.png"/>
+        <bt:Image id="Icon.MapMatrix.80" DefaultValue="https://cuongnguyendau.github.io/cexcel-pro/assets/icons/map-matrix-80.png"/>
+        <bt:Image id="Icon.MapDistance.16" DefaultValue="https://cuongnguyendau.github.io/cexcel-pro/assets/icons/map-distance-16.png"/>
+        <bt:Image id="Icon.MapDistance.32" DefaultValue="https://cuongnguyendau.github.io/cexcel-pro/assets/icons/map-distance-32.png"/>
+        <bt:Image id="Icon.MapDistance.80" DefaultValue="https://cuongnguyendau.github.io/cexcel-pro/assets/icons/map-distance-80.png"/>
+        <bt:Image id="Icon.RangeMerge.16" DefaultValue="https://cuongnguyendau.github.io/cexcel-pro/assets/icons/range-merge-16.png"/>
+        <bt:Image id="Icon.RangeMerge.32" DefaultValue="https://cuongnguyendau.github.io/cexcel-pro/assets/icons/range-merge-32.png"/>
+        <bt:Image id="Icon.RangeMerge.80" DefaultValue="https://cuongnguyendau.github.io/cexcel-pro/assets/icons/range-merge-80.png"/>
+        <bt:Image id="Icon.RangePaste.16" DefaultValue="https://cuongnguyendau.github.io/cexcel-pro/assets/icons/range-paste-16.png"/>
+        <bt:Image id="Icon.RangePaste.32" DefaultValue="https://cuongnguyendau.github.io/cexcel-pro/assets/icons/range-paste-32.png"/>
+        <bt:Image id="Icon.RangePaste.80" DefaultValue="https://cuongnguyendau.github.io/cexcel-pro/assets/icons/range-paste-80.png"/>
+        <bt:Image id="Icon.FormulaRef.16" DefaultValue="https://cuongnguyendau.github.io/cexcel-pro/assets/icons/formula-ref-16.png"/>
+        <bt:Image id="Icon.FormulaRef.32" DefaultValue="https://cuongnguyendau.github.io/cexcel-pro/assets/icons/formula-ref-32.png"/>
+        <bt:Image id="Icon.FormulaRef.80" DefaultValue="https://cuongnguyendau.github.io/cexcel-pro/assets/icons/formula-ref-80.png"/>
+        <bt:Image id="Icon.MathBatch.16" DefaultValue="https://cuongnguyendau.github.io/cexcel-pro/assets/icons/math-batch-16.png"/>
+        <bt:Image id="Icon.MathBatch.32" DefaultValue="https://cuongnguyendau.github.io/cexcel-pro/assets/icons/math-batch-32.png"/>
+        <bt:Image id="Icon.MathBatch.80" DefaultValue="https://cuongnguyendau.github.io/cexcel-pro/assets/icons/math-batch-80.png"/>
+        <bt:Image id="Icon.SheetMerge.16" DefaultValue="https://cuongnguyendau.github.io/cexcel-pro/assets/icons/sheet-merge-16.png"/>
+        <bt:Image id="Icon.SheetMerge.32" DefaultValue="https://cuongnguyendau.github.io/cexcel-pro/assets/icons/sheet-merge-32.png"/>
+        <bt:Image id="Icon.SheetMerge.80" DefaultValue="https://cuongnguyendau.github.io/cexcel-pro/assets/icons/sheet-merge-80.png"/>
+        <bt:Image id="Icon.SheetToc.16" DefaultValue="https://cuongnguyendau.github.io/cexcel-pro/assets/icons/sheet-toc-16.png"/>
+        <bt:Image id="Icon.SheetToc.32" DefaultValue="https://cuongnguyendau.github.io/cexcel-pro/assets/icons/sheet-toc-32.png"/>
+        <bt:Image id="Icon.SheetToc.80" DefaultValue="https://cuongnguyendau.github.io/cexcel-pro/assets/icons/sheet-toc-80.png"/>
+        <bt:Image id="Icon.CleanNames.16" DefaultValue="https://cuongnguyendau.github.io/cexcel-pro/assets/icons/clean-names-16.png"/>
+        <bt:Image id="Icon.CleanNames.32" DefaultValue="https://cuongnguyendau.github.io/cexcel-pro/assets/icons/clean-names-32.png"/>
+        <bt:Image id="Icon.CleanNames.80" DefaultValue="https://cuongnguyendau.github.io/cexcel-pro/assets/icons/clean-names-80.png"/>
+        <bt:Image id="Icon.VietQr.16" DefaultValue="https://cuongnguyendau.github.io/cexcel-pro/assets/icons/vietqr-16.png"/>
+        <bt:Image id="Icon.VietQr.32" DefaultValue="https://cuongnguyendau.github.io/cexcel-pro/assets/icons/vietqr-32.png"/>
+        <bt:Image id="Icon.VietQr.80" DefaultValue="https://cuongnguyendau.github.io/cexcel-pro/assets/icons/vietqr-80.png"/>
+        <bt:Image id="Icon.MoneyRead.16" DefaultValue="https://cuongnguyendau.github.io/cexcel-pro/assets/icons/money-read-16.png"/>
+        <bt:Image id="Icon.MoneyRead.32" DefaultValue="https://cuongnguyendau.github.io/cexcel-pro/assets/icons/money-read-32.png"/>
+        <bt:Image id="Icon.MoneyRead.80" DefaultValue="https://cuongnguyendau.github.io/cexcel-pro/assets/icons/money-read-80.png"/>
+        <bt:Image id="Icon.CalendarLunar.16" DefaultValue="https://cuongnguyendau.github.io/cexcel-pro/assets/icons/calendar-lunar-16.png"/>
+        <bt:Image id="Icon.CalendarLunar.32" DefaultValue="https://cuongnguyendau.github.io/cexcel-pro/assets/icons/calendar-lunar-32.png"/>
+        <bt:Image id="Icon.CalendarLunar.80" DefaultValue="https://cuongnguyendau.github.io/cexcel-pro/assets/icons/calendar-lunar-80.png"/>
+        <bt:Image id="Icon.ValidateCccd.16" DefaultValue="https://cuongnguyendau.github.io/cexcel-pro/assets/icons/validate-cccd-16.png"/>
+        <bt:Image id="Icon.ValidateCccd.32" DefaultValue="https://cuongnguyendau.github.io/cexcel-pro/assets/icons/validate-cccd-32.png"/>
+        <bt:Image id="Icon.ValidateCccd.80" DefaultValue="https://cuongnguyendau.github.io/cexcel-pro/assets/icons/validate-cccd-80.png"/>
+        <bt:Image id="Icon.HelpGuide.16" DefaultValue="https://cuongnguyendau.github.io/cexcel-pro/assets/icons/help-guide-16.png"/>
+        <bt:Image id="Icon.HelpGuide.32" DefaultValue="https://cuongnguyendau.github.io/cexcel-pro/assets/icons/help-guide-32.png"/>
+        <bt:Image id="Icon.HelpGuide.80" DefaultValue="https://cuongnguyendau.github.io/cexcel-pro/assets/icons/help-guide-80.png"/>
+        <bt:Image id="Icon.DonateHeart.16" DefaultValue="https://cuongnguyendau.github.io/cexcel-pro/assets/icons/donate-heart-16.png"/>
+        <bt:Image id="Icon.DonateHeart.32" DefaultValue="https://cuongnguyendau.github.io/cexcel-pro/assets/icons/donate-heart-32.png"/>
+        <bt:Image id="Icon.DonateHeart.80" DefaultValue="https://cuongnguyendau.github.io/cexcel-pro/assets/icons/donate-heart-80.png"/>
+        <bt:Image id="Icon.AuthorInfo.16" DefaultValue="https://cuongnguyendau.github.io/cexcel-pro/assets/icons/author-info-16.png"/>
+        <bt:Image id="Icon.AuthorInfo.32" DefaultValue="https://cuongnguyendau.github.io/cexcel-pro/assets/icons/author-info-32.png"/>
+        <bt:Image id="Icon.AuthorInfo.80" DefaultValue="https://cuongnguyendau.github.io/cexcel-pro/assets/icons/author-info-80.png"/>
+        <bt:Image id="Icon.UpdateCheck.16" DefaultValue="https://cuongnguyendau.github.io/cexcel-pro/assets/icons/update-check-16.png"/>
+        <bt:Image id="Icon.UpdateCheck.32" DefaultValue="https://cuongnguyendau.github.io/cexcel-pro/assets/icons/update-check-32.png"/>
+        <bt:Image id="Icon.UpdateCheck.80" DefaultValue="https://cuongnguyendau.github.io/cexcel-pro/assets/icons/update-check-80.png"/>
+      </bt:Images>
+      <bt:Urls>
+        <bt:Url id="Taskpane.Url" DefaultValue="https://cuongnguyendau.github.io/cexcel-pro/taskpane.html"/>
+        <bt:Url id="Functions.Script.Url" DefaultValue="https://cuongnguyendau.github.io/cexcel-pro/functions.js"/>
+        <bt:Url id="Functions.Metadata.Url" DefaultValue="https://cuongnguyendau.github.io/cexcel-pro/functions.json"/>
+        <bt:Url id="GetStarted.LearnMoreUrl" DefaultValue="https://github.com/CuongNguyenDAU/cexcel-pro"/>
+      </bt:Urls>
+      <bt:ShortStrings>
+        <bt:String id="Functions.Namespace" DefaultValue="CEXCEL"/>
+        <bt:String id="GetStarted.Title" DefaultValue="Chào mừng đến với CExcel Pro!"/>
+        <bt:String id="Tab.CExcelPro.Label" DefaultValue="CExcel Pro"/>
+        <bt:String id="Grp.Main.Label" DefaultValue="CExcel Pro"/>
+        <bt:String id="Btn.OpenPane.Label" DefaultValue="Công Cụ"/>
+        <bt:String id="Btn.GridFocus.Label" DefaultValue="Grid Focus"/>
+        <bt:String id="Btn.Help.Label" DefaultValue="Hướng dẫn"/>
+        <bt:String id="Btn.Donate.Label" DefaultValue="Ủng hộ"/>
+        <bt:String id="Grp.Support.Label" DefaultValue="Ủng hộ &amp; Tác giả"/>
+        <bt:String id="Btn.Author.Label" DefaultValue="Tác giả"/>
+        <bt:String id="Btn.Update.Label" DefaultValue="Cập nhật mới"/>
+        <bt:String id="Grp.VNText.Label" DefaultValue="Văn Bản &amp; VN"/>
+        <bt:String id="Btn.XoaDau.Label" DefaultValue="Xóa Dấu"/>
+        <bt:String id="Mnu.CaseFont.Label" DefaultValue="Chữ &amp; Font"/>
+        <bt:String id="Itm.TitleCase.Label" DefaultValue="Viết Hoa Chữ Đầu"/>
+        <bt:String id="Itm.UpperCase.Label" DefaultValue="CHỮ IN HOA"/>
+        <bt:String id="Itm.LowerCase.Label" DefaultValue="chữ thường"/>
+        <bt:String id="Itm.SentenceCase.Label" DefaultValue="Hoa đầu câu"/>
+        <bt:String id="Itm.VniToUni.Label" DefaultValue="VNI → Unicode"/>
+        <bt:String id="Itm.TcvnToUni.Label" DefaultValue="TCVN3 → Unicode"/>
+        <bt:String id="Btn.SapXepVN.Label" DefaultValue="Sắp Xếp VN"/>
+        <bt:String id="Mnu.NameAddr.Label" DefaultValue="Tên &amp; Địa Giới"/>
+        <bt:String id="Itm.TachHoTen.Label" DefaultValue="Tách Họ Tên"/>
+        <bt:String id="Itm.ChuanHoaTen.Label" DefaultValue="Chuẩn Hóa Tên"/>
+        <bt:String id="Itm.ChuanHoaDiaChi.Label" DefaultValue="Chuẩn Hóa Địa Chỉ"/>
+        <bt:String id="Itm.ChuyenTinh34.Label" DefaultValue="63 → 34 Tỉnh Mới"/>
+        <bt:String id="Grp.Map.Label" DefaultValue="Bản Đồ &amp; Lộ Trình"/>
+        <bt:String id="Btn.MapTsp.Label" DefaultValue="Lộ Trình TSP"/>
+        <bt:String id="Btn.MapMatrix.Label" DefaultValue="Ma Trận Km"/>
+        <bt:String id="Btn.Map2Col.Label" DefaultValue="Khoảng Cách"/>
+        <bt:String id="Grp.RangeFormula.Label" DefaultValue="Ô &amp; Công Thức"/>
+        <bt:String id="Btn.UnmergeDien.Label" DefaultValue="Unmerge &amp; Điền"/>
+        <bt:String id="Btn.PasteValues.Label" DefaultValue="→ Giá Trị"/>
+        <bt:String id="Mnu.RangeOps.Label" DefaultValue="Xử Lý Vùng"/>
+        <bt:String id="Itm.GhepO.Label" DefaultValue="Ghép Ô Theo Hàng"/>
+        <bt:String id="Itm.XoaHangTrong.Label" DefaultValue="Xóa Hàng Trống"/>
+        <bt:String id="Itm.XoaTrung.Label" DefaultValue="Xóa Hàng Trùng"/>
+        <bt:String id="Mnu.FormulaQuick.Label" DefaultValue="Công Thức"/>
+        <bt:String id="Itm.RefAbs.Label" DefaultValue="Đổi sang $A$1"/>
+        <bt:String id="Itm.WrapIFERROR.Label" DefaultValue="Bọc IFERROR"/>
+        <bt:String id="Itm.FormulaToVal.Label" DefaultValue="Công Thức → Giá Trị"/>
+        <bt:String id="Itm.HideZero.Label" DefaultValue="Ẩn Số 0 Thành -"/>
+        <bt:String id="Itm.FormatDateVN.Label" DefaultValue="Định Dạng Ngày VN"/>
+        <bt:String id="Grp.SheetClean.Label" DefaultValue="Sheet &amp; Dọn Rác"/>
+        <bt:String id="Btn.GopSheet.Label" DefaultValue="Gộp Sheet/File"/>
+        <bt:String id="Mnu.SheetTools.Label" DefaultValue="Quản Lý Sheet"/>
+        <bt:String id="Itm.MucLuc.Label" DefaultValue="Tạo Mục Lục Sheet"/>
+        <bt:String id="Itm.XuatSheetZip.Label" DefaultValue="Tách Sheet → File"/>
+        <bt:String id="Itm.SapXepSheet.Label" DefaultValue="Sắp Xếp Sheet A→Z"/>
+        <bt:String id="Itm.XoaSheetTrong.Label" DefaultValue="Xóa Sheet Trống"/>
+        <bt:String id="Itm.BatTatLuoi.Label" DefaultValue="Bật / Tắt Lưới"/>
+        <bt:String id="Mnu.CleanTools.Label" DefaultValue="Dọn Rác File"/>
+        <bt:String id="Itm.XoaHyperlink.Label" DefaultValue="Xóa Hyperlink"/>
+        <bt:String id="Itm.DonNamesRef.Label" DefaultValue="Xóa Names #REF!"/>
+        <bt:String id="Itm.DonStyles.Label" DefaultValue="Xóa Styles Thừa"/>
+        <bt:String id="Grp.VNSpecial.Label" DefaultValue="Tiện Ích VN"/>
+        <bt:String id="Btn.VietQR.Label" DefaultValue="VietQR"/>
+        <bt:String id="Btn.DocSoTien.Label" DefaultValue="Đọc Số Tiền"/>
+        <bt:String id="Mnu.DateLunar.Label" DefaultValue="Lịch &amp; Ngày"/>
+        <bt:String id="Itm.AmLichCol.Label" DefaultValue="Dương → Âm (Cột)"/>
+        <bt:String id="Itm.ChuanHoaNgay.Label" DefaultValue="Chuẩn Hóa Ngày"/>
+        <bt:String id="Mnu.ValidateMask.Label" DefaultValue="Xác Thực"/>
+        <bt:String id="Itm.PhucHoiSo0.Label" DefaultValue="Phục Hồi Số 0 SĐT"/>
+        <bt:String id="Itm.KiemTraSDT.Label" DefaultValue="Kiểm Tra SĐT"/>
+        <bt:String id="Itm.KiemTraCCCD.Label" DefaultValue="Kiểm Tra CCCD"/>
+        <bt:String id="Itm.CheDuLieu.Label" DefaultValue="Che Dữ Liệu"/>
+      </bt:ShortStrings>
+      <bt:LongStrings>
+        <bt:String id="GetStarted.Description" DefaultValue="CExcel Pro sẵn sàng trên tab CExcel Pro!"/>
+        <bt:String id="Btn.OpenPane.Tip" DefaultValue="Mở bảng công cụ CExcel Pro — xử lý tiếng Việt, dữ liệu, sheet và bản đồ."/>
+        <bt:String id="Btn.GridFocus.Tip" DefaultValue="Bật/tắt tô sáng hàng và cột đang chọn khi rà bảng số liệu lớn."/>
+        <bt:String id="Btn.Help.Tip" DefaultValue="Hướng dẫn nhanh &amp; 30 hàm =CEXCEL.*."/>
+        <bt:String id="Btn.Donate.Tip" DefaultValue="Quét VietQR ủng hộ tác giả."/>
+        <bt:String id="Btn.Author.Tip" DefaultValue="Thông tin tác giả &amp; liên hệ."/>
+        <bt:String id="Btn.Update.Tip" DefaultValue="Kiểm tra và tải bản cập nhật mới nhất."/>
+        <bt:String id="Btn.XoaDau.Tip" DefaultValue="Xóa dấu tiếng Việt cho vùng đang chọn, giữ nguyên đ/Đ thành d/D."/>
+        <bt:String id="Mnu.CaseFont.Tip" DefaultValue="Đổi kiểu chữ 4 chế độ và chuyển mã Font VNI/TCVN3 sang Unicode."/>
+        <bt:String id="Itm.TitleCase.Tip" DefaultValue="Viết hoa chữ cái đầu mỗi từ."/>
+        <bt:String id="Itm.UpperCase.Tip" DefaultValue="Chuyển toàn bộ sang CHỮ IN HOA."/>
+        <bt:String id="Itm.LowerCase.Tip" DefaultValue="Chuyển toàn bộ sang chữ thường."/>
+        <bt:String id="Itm.SentenceCase.Tip" DefaultValue="Chỉ viết hoa chữ cái đầu câu."/>
+        <bt:String id="Itm.VniToUni.Tip" DefaultValue="Chuyển VNI-Windows sang Unicode và đổi font Times New Roman."/>
+        <bt:String id="Itm.TcvnToUni.Tip" DefaultValue="Chuyển TCVN3 (ABC) sang Unicode và đổi font Times New Roman."/>
+        <bt:String id="Btn.SapXepVN.Tip" DefaultValue="Sắp xếp bảng theo thứ tự bảng chữ cái tiếng Việt chuẩn."/>
+        <bt:String id="Mnu.NameAddr.Tip" DefaultValue="Tách họ tên, chuẩn hóa địa chỉ và đối chiếu 63 sang 34 tỉnh mới."/>
+        <bt:String id="Itm.TachHoTen.Tip" DefaultValue="Tách họ tên ra 3 cột Họ, Tên đệm, Tên."/>
+        <bt:String id="Itm.ChuanHoaTen.Tip" DefaultValue="Chuẩn hóa viết hoa họ tên kèm chức danh."/>
+        <bt:String id="Itm.ChuanHoaDiaChi.Tip" DefaultValue="Chuẩn hóa viết tắt P., Q., TP. thành đầy đủ."/>
+        <bt:String id="Itm.ChuyenTinh34.Tip" DefaultValue="Đối chiếu tên tỉnh cũ sang 34 tỉnh/TP mới 2025-2026."/>
+        <bt:String id="Btn.MapTsp.Tip" DefaultValue="Tìm lộ trình ngắn nhất qua tất cả các điểm và vẽ bản đồ OSM."/>
+        <bt:String id="Btn.MapMatrix.Tip" DefaultValue="Sinh ma trận khoảng cách N×N km và phút qua OSRM miễn phí."/>
+        <bt:String id="Btn.Map2Col.Tip" DefaultValue="Tính km đường bộ, phút lái xe, chim bay và link chỉ đường cho 2 cột."/>
+        <bt:String id="Btn.UnmergeDien.Tip" DefaultValue="Bỏ gộp tất cả ô merge và điền ngay giá trị xuống các ô trống."/>
+        <bt:String id="Btn.PasteValues.Tip" DefaultValue="Chuyển dữ liệu vùng chọn thành giá trị tĩnh (Paste as Value), giữ nguyên định dạng."/>
+        <bt:String id="Mnu.RangeOps.Tip" DefaultValue="Ghép ô không mất dữ liệu, xóa hàng trống và xóa hàng trùng."/>
+        <bt:String id="Itm.GhepO.Tip" DefaultValue="Ghép nội dung các ô trên từng hàng thành ô đầu tiên."/>
+        <bt:String id="Itm.XoaHangTrong.Tip" DefaultValue="Xóa toàn bộ hàng trống trong vùng đang chọn."/>
+        <bt:String id="Itm.XoaTrung.Tip" DefaultValue="Xóa các hàng trùng lặp, luôn giữ lại hàng đầu tiên."/>
+        <bt:String id="Mnu.FormulaQuick.Tip" DefaultValue="Chuyển tham chiếu $, bọc IFERROR và định dạng nhanh 1-click."/>
+        <bt:String id="Itm.RefAbs.Tip" DefaultValue="Chuyển công thức trong vùng sang tham chiếu tuyệt đối $A$1."/>
+        <bt:String id="Itm.WrapIFERROR.Tip" DefaultValue="Bọc IFERROR(..., 0) cho toàn bộ công thức đang chọn."/>
+        <bt:String id="Itm.FormulaToVal.Tip" DefaultValue="Chuyển nhanh công thức thành giá trị tĩnh."/>
+        <bt:String id="Itm.HideZero.Tip" DefaultValue="Định dạng hiển thị số 0 thành dấu gạch ngang -."/>
+        <bt:String id="Itm.FormatDateVN.Tip" DefaultValue="Hiển thị Ngày dd tháng mm năm yyyy nhưng vẫn giữ nguyên kiểu Date."/>
+        <bt:String id="Btn.GopSheet.Tip" DefaultValue="Mở công cụ gộp nhiều sheet hoặc nhiều file Excel thành 1 bảng."/>
+        <bt:String id="Mnu.SheetTools.Tip" DefaultValue="Tạo Mục lục sheet, sắp xếp, xóa sheet trống và bật/tắt lưới."/>
+        <bt:String id="Itm.MucLuc.Tip" DefaultValue="Tạo sheet MucLuc có Hyperlink mở nhanh từng sheet."/>
+        <bt:String id="Itm.XuatSheetZip.Tip" DefaultValue="Xuất các sheet hiển thị thành từng file .xlsx (bỏ qua sheet ẩn)."/>
+        <bt:String id="Itm.SapXepSheet.Tip" DefaultValue="Sắp xếp các sheet A đến Z chuẩn tiếng Việt."/>
+        <bt:String id="Itm.XoaSheetTrong.Tip" DefaultValue="Xóa các sheet không chứa dữ liệu hay hình ảnh."/>
+        <bt:String id="Itm.BatTatLuoi.Tip" DefaultValue="Bật hoặc tắt đường lưới của sheet hiện tại."/>
+        <bt:String id="Mnu.CleanTools.Tip" DefaultValue="Xóa Hyperlink giữ format, dọn Names #REF! và Styles thừa."/>
+        <bt:String id="Itm.XoaHyperlink.Tip" DefaultValue="Xóa liên kết nhưng vẫn giữ nguyên màu chữ và định dạng."/>
+        <bt:String id="Itm.DonNamesRef.Tip" DefaultValue="Xóa toàn bộ Defined Names bị lỗi #REF! trong Workbook."/>
+        <bt:String id="Itm.DonStyles.Tip" DefaultValue="Xóa các Custom Styles rác gây phình file và chậm Excel."/>
+        <bt:String id="Btn.VietQR.Tip" DefaultValue="Tạo mã QR chuyển khoản VietQR đơn hoặc hàng loạt nhúng ảnh thật."/>
+        <bt:String id="Btn.DocSoTien.Tip" DefaultValue="Đọc số tiền thành chữ tiếng Việt sang cột bên phải."/>
+        <bt:String id="Mnu.DateLunar.Tip" DefaultValue="Chuyển Dương lịch sang Âm lịch và chuẩn hóa ngày tháng hỗn hợp."/>
+        <bt:String id="Itm.AmLichCol.Tip" DefaultValue="Chuyển cả cột ngày Dương sang Âm lịch có dấu và Can Chi."/>
+        <bt:String id="Itm.ChuanHoaNgay.Tip" DefaultValue="Chuẩn hóa cột ngày text hỗn hợp về kiểu Excel Date chuẩn."/>
+        <bt:String id="Mnu.ValidateMask.Tip" DefaultValue="Phục hồi số 0 SĐT, kiểm tra SĐT/CCCD và che dữ liệu nhạy cảm."/>
+        <bt:String id="Itm.PhucHoiSo0.Tip" DefaultValue="Khôi phục số 0 đầu SĐT bị Excel cắt và chuyển ô sang Text."/>
+        <bt:String id="Itm.KiemTraSDT.Tip" DefaultValue="Kiểm tra SĐT hợp lệ và nhận diện nhà mạng Việt Nam."/>
+        <bt:String id="Itm.KiemTraCCCD.Tip" DefaultValue="Kiểm tra CCCD 12 số và trích xuất Giới tính, Năm sinh, Tên tỉnh."/>
+        <bt:String id="Itm.CheDuLieu.Tip" DefaultValue="Ẩn bớt ký tự SĐT, CCCD, Email, Số TK trước khi chia sẻ."/>
+      </bt:LongStrings>
+    </Resources>
+  </VersionOverrides>
+</OfficeApp>

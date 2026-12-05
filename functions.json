@@ -1,0 +1,235 @@
+{
+  "functions": [
+    {
+      "id": "XOADAU",
+      "name": "XOADAU",
+      "description": "Xóa dấu tiếng Việt giữ nguyên chữ đ/Đ thành d/D.",
+      "parameters": [{ "name": "vanBan", "description": "Chuỗi tiếng Việt cần xóa dấu", "type": "string" }],
+      "result": { "type": "string" }
+    },
+    {
+      "id": "CHUANHOA",
+      "name": "CHUANHOA",
+      "description": "Chuẩn hóa và xóa khoảng trắng thừa trong chuỗi.",
+      "parameters": [{ "name": "vanBan", "description": "Chuỗi cần chuẩn hóa", "type": "string" }],
+      "result": { "type": "string" }
+    },
+    {
+      "id": "TACHHO",
+      "name": "TACHHO",
+      "description": "Tách phần Họ từ họ tên đầy đủ.",
+      "parameters": [{ "name": "hoTen", "description": "Họ và tên", "type": "string" }],
+      "result": { "type": "string" }
+    },
+    {
+      "id": "TACHTENDEM",
+      "name": "TACHTENDEM",
+      "description": "Tách phần Tên đệm từ họ tên đầy đủ.",
+      "parameters": [{ "name": "hoTen", "description": "Họ và tên", "type": "string" }],
+      "result": { "type": "string" }
+    },
+    {
+      "id": "TACHTEN",
+      "name": "TACHTEN",
+      "description": "Tách phần Tên từ họ tên đầy đủ.",
+      "parameters": [{ "name": "hoTen", "description": "Họ và tên", "type": "string" }],
+      "result": { "type": "string" }
+    },
+    {
+      "id": "DOANGIOITINH",
+      "name": "DOANGIOITINH",
+      "description": "Dự đoán giới tính (Nam/Nữ) từ họ tên tiếng Việt.",
+      "parameters": [{ "name": "hoTen", "description": "Họ và tên", "type": "string" }],
+      "result": { "type": "string" }
+    },
+    {
+      "id": "TAOSLUG",
+      "name": "TAOSLUG",
+      "description": "Tạo URL slug thân thiện từ tiêu đề tiếng Việt.",
+      "parameters": [{ "name": "vanBan", "description": "Tiêu đề cần tạo slug", "type": "string" }],
+      "result": { "type": "string" }
+    },
+    {
+      "id": "TCVN3TOUNI",
+      "name": "TCVN3TOUNI",
+      "description": "Chuyển văn bản mã TCVN3 (ABC) sang Unicode.",
+      "parameters": [{ "name": "vanBan", "description": "Chuỗi mã TCVN3", "type": "string" }],
+      "result": { "type": "string" }
+    },
+    {
+      "id": "VNITOUNI",
+      "name": "VNITOUNI",
+      "description": "Chuyển văn bản mã VNI-Windows sang Unicode.",
+      "parameters": [{ "name": "vanBan", "description": "Chuỗi mã VNI", "type": "string" }],
+      "result": { "type": "string" }
+    },
+    {
+      "id": "DOCSOTIEN",
+      "name": "DOCSOTIEN",
+      "description": "Đọc số tiền thành chữ tiếng Việt (VNĐ).",
+      "parameters": [{ "name": "soTien", "description": "Số tiền", "type": "number" }],
+      "result": { "type": "string" }
+    },
+    {
+      "id": "DOCSOTIENEN",
+      "name": "DOCSOTIENEN",
+      "description": "Đọc số tiền thành chữ tiếng Anh.",
+      "parameters": [
+        { "name": "soTien", "description": "Số tiền", "type": "number" },
+        { "name": "donVi", "description": "Đơn vị tiền tệ (VD: dong, US dollars)", "type": "string", "optional": true }
+      ],
+      "result": { "type": "string" }
+    },
+    {
+      "id": "CHUTHANHSO",
+      "name": "CHUTHANHSO",
+      "description": "Chuyển chữ đọc tiền tiếng Việt thành giá trị số.",
+      "parameters": [{ "name": "chuSo", "description": "Chuỗi chữ số tiếng Việt", "type": "string" }],
+      "result": { "type": "number" }
+    },
+    {
+      "id": "AMLICH",
+      "name": "AMLICH",
+      "description": "Chuyển ngày Dương lịch sang Âm lịch Việt Nam (1900–2199).",
+      "parameters": [{ "name": "ngayDuong", "description": "Ngày dương lịch", "type": "any" }],
+      "result": { "type": "string" }
+    },
+    {
+      "id": "CANCHI",
+      "name": "CANCHI",
+      "description": "Lấy tên Can Chi của năm dương lịch.",
+      "parameters": [{ "name": "namHoacNgay", "description": "Năm hoặc ngày", "type": "any" }],
+      "result": { "type": "string" }
+    },
+    {
+      "id": "LANGAYLE",
+      "name": "LANGAYLE",
+      "description": "Kiểm tra ngày có phải ngày lễ Việt Nam (Dương & Âm lịch).",
+      "parameters": [{ "name": "ngay", "description": "Ngày cần kiểm tra", "type": "any" }],
+      "result": { "type": "boolean" }
+    },
+    {
+      "id": "TENNGAYLE",
+      "name": "TENNGAYLE",
+      "description": "Trả về tên ngày lễ Việt Nam nếu trùng ngày lễ.",
+      "parameters": [{ "name": "ngay", "description": "Ngày cần kiểm tra", "type": "any" }],
+      "result": { "type": "string" }
+    },
+    {
+      "id": "SONGAYLAMVIEC",
+      "name": "SONGAYLAMVIEC",
+      "description": "Đếm số ngày làm việc giữa 2 ngày (trừ T7, CN và lễ VN).",
+      "parameters": [
+        { "name": "ngayBatDau", "description": "Ngày bắt đầu", "type": "any" },
+        { "name": "ngayKetThuc", "description": "Ngày kết thúc", "type": "any" }
+      ],
+      "result": { "type": "number" }
+    },
+    {
+      "id": "TINHTUOI",
+      "name": "TINHTUOI",
+      "description": "Tính tuổi dương lịch từ ngày sinh.",
+      "parameters": [{ "name": "ngaySinh", "description": "Ngày sinh", "type": "any" }],
+      "result": { "type": "number" }
+    },
+    {
+      "id": "TINHTHAMNIEN",
+      "name": "TINHTHAMNIEN",
+      "description": "Tính thâm niên (X năm Y tháng Z ngày).",
+      "parameters": [
+        { "name": "ngayBatDau", "description": "Ngày bắt đầu", "type": "any" },
+        { "name": "ngayKetThuc", "description": "Ngày kết thúc (tùy chọn)", "type": "any", "optional": true }
+      ],
+      "result": { "type": "string" }
+    },
+    {
+      "id": "KIEMTRASDT",
+      "name": "KIEMTRASDT",
+      "description": "Kiểm tra tính hợp lệ của số điện thoại Việt Nam.",
+      "parameters": [{ "name": "soDienThoai", "description": "Số điện thoại", "type": "string" }],
+      "result": { "type": "boolean" }
+    },
+    {
+      "id": "NHAMANGSDT",
+      "name": "NHAMANGSDT",
+      "description": "Xác định nhà mạng của số điện thoại Việt Nam.",
+      "parameters": [{ "name": "soDienThoai", "description": "Số điện thoại", "type": "string" }],
+      "result": { "type": "string" }
+    },
+    {
+      "id": "KIEMTRACCCD",
+      "name": "KIEMTRACCCD",
+      "description": "Kiểm tra số CCCD 12 chữ số hợp lệ.",
+      "parameters": [{ "name": "cccd", "description": "Số CCCD", "type": "string" }],
+      "result": { "type": "boolean" }
+    },
+    {
+      "id": "TINHCCCD",
+      "name": "TINHCCCD",
+      "description": "Trích xuất Giới tính, Năm sinh và Tên Tỉnh/TP từ số CCCD.",
+      "parameters": [{ "name": "cccd", "description": "Số CCCD 12 số", "type": "string" }],
+      "result": { "type": "string" }
+    },
+    {
+      "id": "CHEDULIEU",
+      "name": "CHEDULIEU",
+      "description": "Ẩn bớt ký tự dữ liệu nhạy cảm (SĐT, CCCD, Email, Số TK).",
+      "parameters": [{ "name": "giaTri", "description": "Giá trị cần che", "type": "string" }],
+      "result": { "type": "string" }
+    },
+    {
+      "id": "CHUYENTINHMOI",
+      "name": "CHUYENTINHMOI",
+      "description": "Đối chiếu tên tỉnh/TP cũ (63 tỉnh) sang 34 tỉnh/TP mới 2025–2026.",
+      "parameters": [{ "name": "tenTinhCu", "description": "Tên tỉnh cũ", "type": "string" }],
+      "result": { "type": "string" }
+    },
+    {
+      "id": "TACHDIACHI",
+      "name": "TACHDIACHI",
+      "description": "Tách thành phần địa chỉ VN (1=Đường, 2=Phường/Xã, 3=Quận/Huyện, 4=Tỉnh/TP).",
+      "parameters": [
+        { "name": "diaChi", "description": "Địa chỉ đầy đủ", "type": "string" },
+        { "name": "loai", "description": "1: Đường, 2: Phường/Xã, 3: Quận/Huyện, 4: Tỉnh/TP", "type": "number" }
+      ],
+      "result": { "type": "string" }
+    },
+    {
+      "id": "LAYTOADO",
+      "name": "LAYTOADO",
+      "description": "Lấy tọa độ Lat, Lng từ địa chỉ qua OpenStreetMap Nominatim (miễn phí).",
+      "parameters": [{ "name": "diaChi", "description": "Địa chỉ hoặc địa điểm", "type": "string" }],
+      "result": { "type": "string" }
+    },
+    {
+      "id": "KHOANGCACH",
+      "name": "KHOANGCACH",
+      "description": "Tính khoảng cách đường bộ (km) giữa 2 địa điểm qua OSRM miễn phí.",
+      "parameters": [
+        { "name": "diemDi", "description": "Địa chỉ hoặc tọa độ điểm đi", "type": "string" },
+        { "name": "diemDen", "description": "Địa chỉ hoặc tọa độ điểm đến", "type": "string" }
+      ],
+      "result": { "type": "number" }
+    },
+    {
+      "id": "THOIGIANDICHUYEN",
+      "name": "THOIGIANDICHUYEN",
+      "description": "Tính thời gian di chuyển đường bộ (phút) giữa 2 địa điểm qua OSRM.",
+      "parameters": [
+        { "name": "diemDi", "description": "Địa chỉ hoặc tọa độ điểm đi", "type": "string" },
+        { "name": "diemDen", "description": "Địa chỉ hoặc tọa độ điểm đến", "type": "string" }
+      ],
+      "result": { "type": "number" }
+    },
+    {
+      "id": "KHOANGCACHCHIMBAY",
+      "name": "KHOANGCACHCHIMBAY",
+      "description": "Tính khoảng cách đường chim bay (km) theo công thức Haversine.",
+      "parameters": [
+        { "name": "diemDi", "description": "Địa chỉ hoặc tọa độ điểm đi", "type": "string" },
+        { "name": "diemDen", "description": "Địa chỉ hoặc tọa độ điểm đến", "type": "string" }
+      ],
+      "result": { "type": "number" }
+    }
+  ]
+}
